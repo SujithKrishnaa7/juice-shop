@@ -1,0 +1,19 @@
+services:
+  jenkins:
+    build: .                      # build from the Dockerfile in this folder
+    image: devsecops-jenkins:local
+    container_name: jenkins       # fixed name, easy to reference
+    restart: unless-stopped       # comes back after a reboot
+    ports:
+      - "127.0.0.1:8080:8080"     # web UI on localhost only, never the network
+    volumes:
+      - /var/jenkins_home:/var/jenkins_home        # Jenkins data, SAME path on host and container
+      - /var/run/docker.sock:/var/run/docker.sock  # lets Jenkins drive host Docker (root-equivalent!)
+    group_add:
+      - "${DOCKER_GID:?Set DOCKER_GID in .env}"    # gives the jenkins user permission on docker.sock
+    networks:
+      - devsecops-net
+
+networks:
+  devsecops-net:
+    external: true                # the network you already created; don't make a new one
