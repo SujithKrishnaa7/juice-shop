@@ -73,4 +73,3 @@ cypress/screenshots/
 devsecops/reports/
 CLAUDE.local.md
 devsecops/jenkins/.env
-devsecops/jenkins/.env

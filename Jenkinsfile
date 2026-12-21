@@ -28,7 +28,20 @@ pipeline {
       }
     }
 
-    // --- Security stages (Gitleaks, Semgrep, Trivy fs) will be added here ---
+    // Secrets gate: fail the build if a NEW secret appears in git history.
+    // Scans only commits since the last green build (seconds); falls back to the full
+    // history (~3 min) on the first build. Reviewed findings: devsecops/config/.gitleaksignore
+    stage('Secrets scan (Gitleaks)') {
+      steps {
+        sh 'devsecops/scripts/gitleaks-scan.sh "${GIT_PREVIOUS_SUCCESSFUL_COMMIT:-}"'
+      }
+      post {
+        // Keep the (redacted) report even when the gate fails, for triage
+        always { archiveArtifacts artifacts: 'devsecops/reports/gitleaks.json', allowEmptyArchive: true }
+      }
+    }
+
+    // --- Security stages (Semgrep, Trivy fs) will be added here ---
 
     stage('Build image') {
       steps {
