@@ -32,3 +32,8 @@ scripts/
 terraform/
 test/
 vagrant/
+
+# DevSecOps pipeline files (not part of the app)
+devsecops/
+Jenkinsfile
+CLAUDE.md
