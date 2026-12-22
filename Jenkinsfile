@@ -41,7 +41,19 @@ pipeline {
       }
     }
 
-    // --- Security stages (Semgrep, Trivy fs) will be added here ---
+    // SAST gate: fail the build if the change ADDS a Semgrep finding (p/default rules).
+    // Baseline = last green build, or the reviewed commit in devsecops/config/semgrep-baseline-commit.
+    // Triage of the existing findings: devsecops/docs/semgrep-triage.md
+    stage('SAST (Semgrep)') {
+      steps {
+        sh 'devsecops/scripts/semgrep-scan.sh "${GIT_PREVIOUS_SUCCESSFUL_COMMIT:-}"'
+      }
+      post {
+        always { archiveArtifacts artifacts: 'devsecops/reports/semgrep-new.json', allowEmptyArchive: true }
+      }
+    }
+
+    // --- Security stages (Trivy fs) will be added here ---
 
     stage('Build image') {
       steps {
