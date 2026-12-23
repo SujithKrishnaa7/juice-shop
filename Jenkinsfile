@@ -29,9 +29,11 @@ pipeline {
     }
 
     // Secrets gate: fail the build if a NEW secret appears in git history.
-    // Scans only commits since the last green build (seconds); falls back to the full
-    // history (~3 min) on the first build. Reviewed findings: devsecops/config/.gitleaksignore
+    // Scans only commits since the last green build; on a new branch / first build it scans
+    // from the reviewed commit (devsecops/config/gitleaks-baseline-commit). Reviewed findings:
+    // devsecops/config/.gitleaksignore
     stage('Secrets scan (Gitleaks)') {
+      options { timeout(time: 10, unit: 'MINUTES') }   // a hung scanner fails fast, with a clear stage name
       steps {
         sh 'devsecops/scripts/gitleaks-scan.sh "${GIT_PREVIOUS_SUCCESSFUL_COMMIT:-}"'
       }
@@ -45,6 +47,7 @@ pipeline {
     // Baseline = last green build, or the reviewed commit in devsecops/config/semgrep-baseline-commit.
     // Triage of the existing findings: devsecops/docs/semgrep-triage.md
     stage('SAST (Semgrep)') {
+      options { timeout(time: 15, unit: 'MINUTES') }
       steps {
         sh 'devsecops/scripts/semgrep-scan.sh "${GIT_PREVIOUS_SUCCESSFUL_COMMIT:-}"'
       }
