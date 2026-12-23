@@ -43,16 +43,19 @@ pipeline {
       }
     }
 
-    // SAST gate: fail the build if the change ADDS a Semgrep finding (p/default rules).
-    // Baseline = last green build, or the reviewed commit in devsecops/config/semgrep-baseline-commit.
+    // SAST gate (p/default rules, ignore policy in /.semgrepignore). Policy by branch:
+    //  - feature branch: findings new versus `git merge-base origin/master HEAD` (fail closed)
+    //  - master: new since the last green build, PLUS a full-scope scan that must match the
+    //    reviewed inventory devsecops/config/semgrep-inventory.json
     // Triage of the existing findings: devsecops/docs/semgrep-triage.md
     stage('SAST (Semgrep)') {
-      options { timeout(time: 15, unit: 'MINUTES') }
+      options { timeout(time: 30, unit: 'MINUTES') }   // master full scan incl. test/ takes several minutes
       steps {
         sh 'devsecops/scripts/semgrep-scan.sh "${GIT_PREVIOUS_SUCCESSFUL_COMMIT:-}"'
       }
       post {
-        always { archiveArtifacts artifacts: 'devsecops/reports/semgrep-new.json', allowEmptyArchive: true }
+        // Both reports, also when the gate fails: incremental (semgrep-new) and full scope (semgrep-full, master only)
+        always { archiveArtifacts artifacts: 'devsecops/reports/semgrep-new.json, devsecops/reports/semgrep-full.json', allowEmptyArchive: true }
       }
     }
 

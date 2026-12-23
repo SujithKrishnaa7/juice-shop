@@ -1,0 +1,36 @@
+# Semgrep ignore policy for the DevSecOps pipeline (see devsecops/scripts/semgrep-scan.sh).
+#
+# Why this file is at the repo root (an exception to "our files live under devsecops/"):
+# Semgrep only reads .semgrepignore from the project root, and a root file REPLACES Semgrep's
+# built-in default list. That default list skips test/ and tests/, which let a vulnerable file
+# hide in a test folder and pass the gate. So test directories are deliberately NOT listed here:
+# test code is scanned, and its existing findings are reviewed in devsecops/config/semgrep-inventory.json.
+#
+# Every entry needs a reason. Ignored paths are still a blind spot: the master full scan only
+# compares what Semgrep actually scans, so keep this list short.
+
+# Dependencies / build output (none are tracked today; listed so a future build can't flood the scan)
+node_modules/
+frontend/node_modules/
+build/
+dist/
+frontend/dist/
+.angular/
+coverage/
+vendor/
+
+# Minified third-party libraries (not our code, and not readable to review)
+*.min.js
+
+# Juice Shop "coding challenge" snippets: alternative code versions shown to players as text in the UI.
+# They are read by routes/vulnCodeSnippet.ts, never imported or executed, and many are deliberately
+# incomplete or vulnerable "wrong answers".
+data/static/codefixes/
+
+# Malicious upload fixtures for Juice Shop's file-upload challenges: a YAML "billion laughs" bomb,
+# XXE payloads, oversized XML/PDF/DOCX. They are attack inputs for parsers, not code. Measured
+# 2026-12-23: 18 files, 0 findings, 124 s of scan time.
+test/files/
+
+# Pipeline output
+devsecops/reports/

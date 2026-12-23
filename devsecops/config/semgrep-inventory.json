@@ -1,0 +1,684 @@
+{
+ "semgrep_version": "1.189.0",
+ "note": "Reviewed findings accepted on master. 'line' is informational only.",
+ "counts": {
+  "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target": 28,
+  "INTENTIONAL-IAC: Terraform for the 'vulnerable infrastructure' challenges": 8,
+  "TEST-CODE: test suites and fixtures (not shipped)": 33,
+  "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)": 15
+ },
+ "findings": [
+  {
+   "id": "03e95db0820c098b",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "data/static/users.yml",
+   "line": 151,
+   "severity": "ERROR",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "36acb64061331b36",
+   "rule": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+   "path": "frontend/src/hacking-instructor/helpers/helpers.ts",
+   "line": 49,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "00cc8a203ae4390b",
+   "rule": "javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+   "path": "lib/antiCheat.ts",
+   "line": 202,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "8a39269f951ad5ac",
+   "rule": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+   "path": "lib/codingChallenges.ts",
+   "line": 77,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "c033a67a771c9d8c",
+   "rule": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+   "path": "lib/codingChallenges.ts",
+   "line": 79,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "d49d049f35a3c3c5",
+   "rule": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+   "path": "lib/insecurity.ts",
+   "line": 42,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "19cc2eb36017011b",
+   "rule": "javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret",
+   "path": "lib/insecurity.ts",
+   "line": 54,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "64419655ccd5ec4f",
+   "rule": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+   "path": "lib/insecurity.ts",
+   "line": 150,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "ab5a2e052396a98b",
+   "rule": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+   "path": "lib/utils.ts",
+   "line": 142,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "98c10fc351a24183",
+   "rule": "javascript.browser.security.eval-detected.eval-detected",
+   "path": "routes/captcha.ts",
+   "line": 22,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "a1e83677eb46850f",
+   "rule": "javascript.express.security.audit.remote-property-injection.remote-property-injection",
+   "path": "routes/currentUser.ts",
+   "line": 31,
+   "severity": "ERROR",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "6b7164dfcf6a3d40",
+   "rule": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "path": "routes/fileServer.ts",
+   "line": 32,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "71fe0e37b257b739",
+   "rule": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "path": "routes/keyServer.ts",
+   "line": 14,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "03ccbbacba509308",
+   "rule": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "path": "routes/logfileServer.ts",
+   "line": 14,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "088bfa9b58c962ea",
+   "rule": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+   "path": "routes/login.ts",
+   "line": 34,
+   "severity": "ERROR",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "067edda2ebcc1f03",
+   "rule": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+   "path": "routes/quarantineServer.ts",
+   "line": 14,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "bac6d96e706f71bb",
+   "rule": "javascript.express.security.audit.express-open-redirect.express-open-redirect",
+   "path": "routes/redirect.ts",
+   "line": 18,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "4e837e2feed30a97",
+   "rule": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+   "path": "routes/search.ts",
+   "line": 23,
+   "severity": "ERROR",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "da816fc4bb585dd4",
+   "rule": "javascript.browser.security.eval-detected.eval-detected",
+   "path": "routes/userProfile.ts",
+   "line": 65,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "102c6c05a01b6ea1",
+   "rule": "javascript.lang.security.audit.code-string-concat.code-string-concat",
+   "path": "routes/userProfile.ts",
+   "line": 65,
+   "severity": "ERROR",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "033e614eb5d303f9",
+   "rule": "javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+   "path": "routes/videoHandler.ts",
+   "line": 71,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "9222dfa8465d563a",
+   "rule": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+   "path": "server.ts",
+   "line": 158,
+   "severity": "INFO",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "ee1b85d9eeabc114",
+   "rule": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+   "path": "server.ts",
+   "line": 271,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "aa68272de709b6b4",
+   "rule": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+   "path": "server.ts",
+   "line": 292,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "04cee0705eb5108e",
+   "rule": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+   "path": "server.ts",
+   "line": 296,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "1adf8b408dab05d7",
+   "rule": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+   "path": "server.ts",
+   "line": 300,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "eeef92ab6a72203d",
+   "rule": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+   "path": "server.ts",
+   "line": 304,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "4e4bb3421240f7e4",
+   "rule": "javascript.express.security.audit.xss.pug.explicit-unescape.template-explicit-unescape",
+   "path": "views/promotionVideo.pug",
+   "line": 75,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-APP: Juice Shop application code, intentionally vulnerable training target"
+  },
+  {
+   "id": "0ba86ac1a7ce9de4",
+   "rule": "terraform.aws.security.aws-cloudwatch-log-group-unencrypted.aws-cloudwatch-log-group-unencrypted",
+   "path": "infrastructure/terraform/main.tf",
+   "line": 126,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-IAC: Terraform for the 'vulnerable infrastructure' challenges"
+  },
+  {
+   "id": "dc1c2f250c26bbbb",
+   "rule": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+   "path": "infrastructure/terraform/networking.tf",
+   "line": 18,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-IAC: Terraform for the 'vulnerable infrastructure' challenges"
+  },
+  {
+   "id": "279dd3227c532c06",
+   "rule": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+   "path": "infrastructure/terraform/networking.tf",
+   "line": 122,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-IAC: Terraform for the 'vulnerable infrastructure' challenges"
+  },
+  {
+   "id": "003da71f08e5ae47",
+   "rule": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+   "path": "infrastructure/terraform/networking.tf",
+   "line": 160,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-IAC: Terraform for the 'vulnerable infrastructure' challenges"
+  },
+  {
+   "id": "b38bd9464aa50d5f",
+   "rule": "terraform.aws.security.aws-cloudwatch-log-group-unencrypted.aws-cloudwatch-log-group-unencrypted",
+   "path": "terraform/main.tf",
+   "line": 126,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-IAC: Terraform for the 'vulnerable infrastructure' challenges"
+  },
+  {
+   "id": "058d9e1b93d40c73",
+   "rule": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+   "path": "terraform/networking.tf",
+   "line": 18,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-IAC: Terraform for the 'vulnerable infrastructure' challenges"
+  },
+  {
+   "id": "37438184734abfac",
+   "rule": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+   "path": "terraform/networking.tf",
+   "line": 122,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-IAC: Terraform for the 'vulnerable infrastructure' challenges"
+  },
+  {
+   "id": "c3087f4ebfc1128e",
+   "rule": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+   "path": "terraform/networking.tf",
+   "line": 160,
+   "severity": "WARNING",
+   "category": "INTENTIONAL-IAC: Terraform for the 'vulnerable infrastructure' challenges"
+  },
+  {
+   "id": "5d627fab4f765330",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "frontend/src/app/app.guard.spec.ts",
+   "line": 46,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "d41f680e43857a78",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+   "line": 72,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "33731e8a39762609",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+   "line": 78,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "3532ad02cbc7e52f",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 42,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "1425de35e242b6d7",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 66,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "7ed269fe1b08223c",
+   "rule": "javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 83,
+   "severity": "WARNING",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "3532ad02cbc7e52f",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 85,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "3532ad02cbc7e52f",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 104,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "3532ad02cbc7e52f",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 123,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "02d00fcfe83a0c03",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 142,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "8e1613d5db3db487",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 182,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "8e1613d5db3db487",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 214,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "8e1613d5db3db487",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 240,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "225b2d991cb17273",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 257,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "8e1613d5db3db487",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 266,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "85eac6d154ebc632",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 292,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "8e1613d5db3db487",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 317,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "9a3dba6269d82abe",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 352,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "9a3dba6269d82abe",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 379,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "224c03f00f921070",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/api/2fa.test.ts",
+   "line": 412,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "cbedf6acf0ca0ede",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "test/api/user.test.ts",
+   "line": 280,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "af62303a4cbf0e6b",
+   "rule": "javascript.browser.security.eval-detected.eval-detected",
+   "path": "test/cypress/e2e/contact.spec.ts",
+   "line": 263,
+   "severity": "WARNING",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "897ee513a1625ccc",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "test/cypress/e2e/forgedJwt.spec.ts",
+   "line": 7,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "5dcb9173e992450f",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "test/cypress/e2e/forgedJwt.spec.ts",
+   "line": 22,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "3fe865992d310843",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "test/cypress/e2e/forgedJwt.spec.ts",
+   "line": 38,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "09cfdfff6e5171c5",
+   "rule": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+   "path": "test/cypress/e2e/totpSetup.spec.ts",
+   "line": 7,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "c5c71f8c08dfb91d",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "test/server/currentUser.unit.test.ts",
+   "line": 40,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "c5c71f8c08dfb91d",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "test/server/currentUser.unit.test.ts",
+   "line": 43,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "6d11a0146a5e9fcd",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "test/server/verify.unit.test.ts",
+   "line": 283,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "8da04fa3ef20c830",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "test/server/verify.unit.test.ts",
+   "line": 291,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "0a004d5a4f46c185",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "test/server/verify.unit.test.ts",
+   "line": 308,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "78be295498fe5107",
+   "rule": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+   "path": "test/server/verify.unit.test.ts",
+   "line": 316,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "10ac2d37a2230c5e",
+   "rule": "dockerfile.security.missing-user.missing-user",
+   "path": "test/smoke/Dockerfile",
+   "line": 7,
+   "severity": "ERROR",
+   "category": "TEST-CODE: test suites and fixtures (not shipped)"
+  },
+  {
+   "id": "6539613c11ea4aaa",
+   "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+   "path": ".github/workflows/ci.yml",
+   "line": 198,
+   "severity": "WARNING",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "96e3ee3d19e315ac",
+   "rule": "yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell",
+   "path": ".github/workflows/ci.yml",
+   "line": 352,
+   "severity": "ERROR",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "4c581d14232b8dc0",
+   "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+   "path": ".github/workflows/codeql-analysis.yml",
+   "line": 23,
+   "severity": "WARNING",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "313e64a9002bf919",
+   "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+   "path": ".github/workflows/codeql-analysis.yml",
+   "line": 34,
+   "severity": "WARNING",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "777a7627423eff17",
+   "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+   "path": ".github/workflows/codeql-analysis.yml",
+   "line": 36,
+   "severity": "WARNING",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "3ca41e1ad9e17789",
+   "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+   "path": ".github/workflows/image_actions.yml",
+   "line": 30,
+   "severity": "WARNING",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "f60644da7b602a90",
+   "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+   "path": ".github/workflows/image_actions.yml",
+   "line": 33,
+   "severity": "WARNING",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "60a7c085bec56a72",
+   "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+   "path": ".github/workflows/image_actions.yml",
+   "line": 42,
+   "severity": "WARNING",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "9d7c543608554200",
+   "rule": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+   "path": ".github/workflows/update-challenges-ebook.yml",
+   "line": 23,
+   "severity": "ERROR",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "16fce33ef5de8ede",
+   "rule": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+   "path": ".github/workflows/update-challenges-ebook.yml",
+   "line": 28,
+   "severity": "ERROR",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "bf56afb71cc617e6",
+   "rule": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+   "path": ".github/workflows/update-challenges-www-legacy.yml",
+   "line": 27,
+   "severity": "ERROR",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "8de561c83ff5df38",
+   "rule": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+   "path": ".github/workflows/update-challenges-www-legacy.yml",
+   "line": 36,
+   "severity": "ERROR",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "193bb4d08c665289",
+   "rule": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+   "path": ".github/workflows/update-challenges-www.yml",
+   "line": 28,
+   "severity": "ERROR",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "ebca5cad8c8e56fd",
+   "rule": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+   "path": ".github/workflows/update-challenges-www.yml",
+   "line": 37,
+   "severity": "ERROR",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  },
+  {
+   "id": "88a70e6002c53673",
+   "rule": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+   "path": ".github/workflows/update-challenges-www.yml",
+   "line": 46,
+   "severity": "ERROR",
+   "category": "UPSTREAM-CI: upstream GitHub Actions workflows (not this pipeline)"
+  }
+ ]
+}
