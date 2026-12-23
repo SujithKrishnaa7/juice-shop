@@ -36,4 +36,5 @@ vagrant/
 # DevSecOps pipeline files (not part of the app)
 devsecops/
 Jenkinsfile
+.semgrepignore
 CLAUDE.md

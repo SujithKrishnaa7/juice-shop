@@ -4,7 +4,7 @@ pipeline {
 
   options {
     timestamps()                                     // timestamp every log line
-    timeout(time: 45, unit: 'MINUTES')               // kill hung builds
+    timeout(time: 60, unit: 'MINUTES')               // kill hung builds (master: ~10 min full Semgrep scan + image build)
     buildDiscarder(logRotator(numToKeepStr: '15'))   // keep the last 15 builds, save disk
     disableConcurrentBuilds()                        // one build at a time (limited RAM)
   }

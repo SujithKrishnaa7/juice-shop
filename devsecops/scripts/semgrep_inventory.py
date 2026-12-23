@@ -53,6 +53,22 @@ def load_results(report_path):
     return report, [(finding_id(r, cache), r) for r in report["results"]]
 
 
+APP_CODE = re.compile(r"^(routes|lib|models|server\.ts|app\.ts)(/|$)")
+
+
+def warn_timeouts(report):
+    """Semgrep skips a rule on a file when it hits its per-rule timeout. Findings there can be
+    missed silently (seen under load in Jenkins), so make the lost coverage visible."""
+    timed_out = sorted({e.get("path") for e in report.get("errors", []) if e.get("type") == "Timeout"})
+    if not timed_out:
+        return
+    app = [p for p in timed_out if p and APP_CODE.search(p)]
+    print(f"  WARNING: rule timeouts on {len(timed_out)} files: coverage incomplete there "
+          f"(run with one executor / an idle machine)")
+    if app:
+        print(f"  WARNING: timeouts in application code: {', '.join(app)}")
+
+
 def category(path):
     return next((label for label, rx in CATEGORIES if rx.search(path)), NEEDS_REVIEW)
 
@@ -80,7 +96,7 @@ def build(report_path, inventory_path):
 
 
 def check(report_path, inventory_path):
-    _, results = load_results(report_path)
+    report, results = load_results(report_path)
     with open(inventory_path) as fh:
         known = Counter(e["id"] for e in json.load(fh)["findings"])
     seen = Counter()
@@ -96,6 +112,7 @@ def check(report_path, inventory_path):
         print(f"  NEW: {r['extra']['severity']} {r['check_id'].split('.')[-1]} {r['path']}:{r['start']['line']}")
     if fixed:
         print("  (fixed or moved findings: regenerate the inventory to prune them)")
+    warn_timeouts(report)
     return 1 if new else 0
 
 
