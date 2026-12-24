@@ -37,6 +37,7 @@ cd "$REPO_DIR" || exit 2
 NEW_REPORT="devsecops/reports/semgrep-new.json"     # relative: same path on host and in the container
 FULL_REPORT="devsecops/reports/semgrep-full.json"
 INVENTORY="devsecops/config/semgrep-inventory.json"
+FULL_TIMEOUT="${SEMGREP_FULL_TIMEOUT:-30}"          # seconds per rule per file, full scan only
 LAST_GREEN="${1:-}"
 
 die() { echo "[semgrep] ERROR: $*" >&2; exit 2; }
@@ -96,8 +97,11 @@ if [[ "$BRANCH" == "$MAIN_BRANCH" ]]; then
     echo "[semgrep] ERROR: $INVENTORY missing; cannot run the full-scope check" >&2
     rc_full=2
   else
-    echo "[semgrep] $BRANCH: full-scope scan vs reviewed inventory"
-    semgrep_scan --json --output "$FULL_REPORT"
+    echo "[semgrep] $BRANCH: full-scope scan vs reviewed inventory (per-rule timeout ${FULL_TIMEOUT}s)"
+    # A rule that hits --timeout on a file drops its results there without failing the scan
+    # (default 5s; on a loaded runner that lost 6 of 84 findings in master #6). 30s keeps the
+    # full scan deterministic; remaining timeouts are still reported by the inventory check.
+    semgrep_scan --timeout "$FULL_TIMEOUT" --json --output "$FULL_REPORT"
     rc=$?
     if [[ $rc -ne 0 ]]; then
       echo "[semgrep] full scan: scanner error (exit $rc)" >&2
