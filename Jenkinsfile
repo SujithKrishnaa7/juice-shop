@@ -13,8 +13,9 @@ pipeline {
   triggers { pollSCM('H/2 * * * *') }
 
   environment {
-    // Unique image tag per build, so every build's artifact is traceable
-    IMAGE = "juice-shop:ci-${env.BUILD_NUMBER}"
+    // Unique image tag per branch AND build (build numbers repeat across branches/jobs).
+    // Docker tags can't contain '/', so test/foo becomes test-foo.
+    IMAGE = "juice-shop:ci-${(env.BRANCH_NAME ?: 'nobranch').replaceAll('[^A-Za-z0-9_.-]', '-')}-${env.BUILD_NUMBER}"
   }
 
   stages {
@@ -59,11 +60,36 @@ pipeline {
       }
     }
 
-    // --- Security stages (Trivy fs) will be added here ---
+    // SCA gate on the lock files (package-lock.json, frontend/package-lock.json), option B:
+    //  - new/changed package with HIGH/CRITICAL -> fail
+    //  - new CVE in an existing package -> warning, unless CRITICAL with a fix -> fail
+    // Reviewed baseline: devsecops/config/trivy-baseline.json
+    // Runs BEFORE the image build: a risky dependency fails in seconds, not after a ~40 min build.
+    stage('SCA (Trivy fs)') {
+      options { timeout(time: 15, unit: 'MINUTES') }   // first run downloads the vulnerability DB
+      steps {
+        sh 'devsecops/scripts/trivy-scan.sh fs'
+      }
+      post {
+        always { archiveArtifacts artifacts: 'devsecops/reports/trivy-fs-ci.json', allowEmptyArchive: true }
+      }
+    }
 
     stage('Build image') {
       steps {
         sh 'docker build -t "$IMAGE" .'
+      }
+    }
+
+    // Image gate: OS packages of the built image, fail on HIGH/CRITICAL that HAVE a fix.
+    // The image is exported with `docker save`; the scanner never gets the Docker socket.
+    stage('Image scan (Trivy)') {
+      options { timeout(time: 10, unit: 'MINUTES') }
+      steps {
+        sh 'devsecops/scripts/trivy-scan.sh image "$IMAGE"'
+      }
+      post {
+        always { archiveArtifacts artifacts: 'devsecops/reports/trivy-image-ci.json', allowEmptyArchive: true }
       }
     }
 
