@@ -1,0 +1,125 @@
+{
+ "note": "Reviewed DAST alerts (see zap_baseline.py). risk: 3 High, 2 Medium, 1 Low, 0 Info.",
+ "rules": [
+  {
+   "ref": "10028",
+   "name": "Off-site Redirect",
+   "risk": 3,
+   "note": "TRUE POSITIVE: open redirect, allowlist bypass confirmed by hand (lib/insecurity.ts)"
+  },
+  {
+   "ref": "10020-1",
+   "name": "Missing Anti-clickjacking Header",
+   "risk": 2,
+   "note": "TRUE POSITIVE (minor): no anti-clickjacking header on /socket.io"
+  },
+  {
+   "ref": "10038-1",
+   "name": "Content Security Policy (CSP) Header Not Set",
+   "risk": 2,
+   "note": "TRUE POSITIVE: no Content-Security-Policy"
+  },
+  {
+   "ref": "10098",
+   "name": "Cross-Domain Misconfiguration",
+   "risk": 2,
+   "note": "TRUE POSITIVE: Access-Control-Allow-Origin: *"
+  },
+  {
+   "ref": "3-1",
+   "name": "Session ID in URL Rewrite",
+   "risk": 2,
+   "note": "FALSE POSITIVE: socket.io transport sid, not a login session"
+  },
+  {
+   "ref": "10021",
+   "name": "X-Content-Type-Options Header Missing",
+   "risk": 1,
+   "note": "HARDENING: no X-Content-Type-Options on /socket.io"
+  },
+  {
+   "ref": "10063-1",
+   "name": "Permissions Policy Header Not Set",
+   "risk": 1,
+   "note": "HARDENING: no Permissions-Policy on /socket.io"
+  },
+  {
+   "ref": "10096",
+   "name": "Timestamp Disclosure - Unix",
+   "risk": 1,
+   "note": "FALSE POSITIVE: numbers that look like timestamps"
+  },
+  {
+   "ref": "10110",
+   "name": "Dangerous JS Functions",
+   "risk": 1,
+   "note": "REVIEW LATER: bypassSecurityTrustHtml in the Angular bundle (XSS sink)"
+  },
+  {
+   "ref": "2",
+   "name": "Private IP Disclosure",
+   "risk": 1,
+   "note": "MINOR: developer OAuth redirect IPs in unauthenticated app configuration"
+  },
+  {
+   "ref": "90004-2",
+   "name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+   "risk": 1,
+   "note": "HARDENING: cross-origin isolation headers missing"
+  },
+  {
+   "ref": "90004-3",
+   "name": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+   "risk": 1,
+   "note": "HARDENING: cross-origin isolation headers missing"
+  },
+  {
+   "ref": "90022",
+   "name": "Application Error Disclosure",
+   "risk": 1,
+   "note": "TRUE POSITIVE: /rest and /rest/admin return 500 with stack trace"
+  },
+  {
+   "ref": "10024",
+   "name": "Information Disclosure - Sensitive Information in URL",
+   "risk": 0,
+   "note": "INFORMATIONAL"
+  },
+  {
+   "ref": "10049-1",
+   "name": "Non-Storable Content",
+   "risk": 0,
+   "note": "INFORMATIONAL"
+  },
+  {
+   "ref": "10049-2",
+   "name": "Storable but Non-Cacheable Content",
+   "risk": 0,
+   "note": "INFORMATIONAL"
+  },
+  {
+   "ref": "10049-3",
+   "name": "Storable and Cacheable Content",
+   "risk": 0,
+   "note": "INFORMATIONAL"
+  },
+  {
+   "ref": "10109",
+   "name": "Modern Web Application",
+   "risk": 0,
+   "note": "INFORMATIONAL"
+  },
+  {
+   "ref": "10111",
+   "name": "Authentication Request Identified",
+   "risk": 0,
+   "note": "INFORMATIONAL"
+  }
+ ],
+ "high_paths": [
+  [
+   "10028",
+   "/redirect"
+  ]
+ ]
+}

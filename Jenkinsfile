@@ -4,7 +4,7 @@ pipeline {
 
   options {
     timestamps()                                     // timestamp every log line
-    timeout(time: 60, unit: 'MINUTES')               // kill hung builds (master: ~10 min full Semgrep scan + image build)
+    timeout(time: 75, unit: 'MINUTES')               // kill hung builds (full Semgrep scan + image build ~40 min + DAST ~10 min)
     buildDiscarder(logRotator(numToKeepStr: '15'))   // keep the last 15 builds, save disk
     disableConcurrentBuilds()                        // one build at a time (limited RAM)
   }
@@ -90,6 +90,19 @@ pipeline {
       }
       post {
         always { archiveArtifacts artifacts: 'devsecops/reports/trivy-image-ci.json', allowEmptyArchive: true }
+      }
+    }
+
+    // DAST gate: the freshly built image runs on a private network without internet (nothing
+    // published), ZAP scans it passively, alerts are compared with
+    // devsecops/config/zap-baseline.json. New Medium/High fails; missing required URLs fail closed.
+    stage('DAST (ZAP)') {
+      options { timeout(time: 20, unit: 'MINUTES') }   // ~8 min locally
+      steps {
+        sh 'devsecops/scripts/zap-scan.sh "$IMAGE"'
+      }
+      post {
+        always { archiveArtifacts artifacts: 'devsecops/reports/zap-ci.json, devsecops/reports/zap-ci.html, devsecops/reports/zap-ci-urls.txt', allowEmptyArchive: true }
       }
     }
 

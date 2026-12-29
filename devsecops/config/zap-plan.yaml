@@ -1,0 +1,76 @@
+# ZAP Automation Framework plan: passive DAST scan of the running Juice Shop.
+# Run with devsecops-zap:local on an internal Docker network (no internet).
+#
+# Why a plan instead of zap-baseline.py: the AJAX spider takes a different path on every run and
+# once skipped /redirect, so a known open redirect showed as PASS. The requestor job visits the
+# important URLs every time; the spiders only add extra coverage.
+env:
+  contexts:
+    - name: juice-shop
+      urls:
+        - http://juice-shop-dast:3000
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  - type: passiveScan-config
+    parameters:
+      scanOnlyInScope: true
+
+  # Fixed URLs, visited on every run. Dummy values only, never real credentials.
+  - type: requestor
+    requests:
+      - url: http://juice-shop-dast:3000/
+      - url: http://juice-shop-dast:3000/main.js
+      - url: http://juice-shop-dast:3000/robots.txt
+      - url: http://juice-shop-dast:3000/ftp
+      - url: http://juice-shop-dast:3000/ftp/eastere.gg
+      - url: http://juice-shop-dast:3000/redirect?to=https://github.com/juice-shop/juice-shop
+      - url: http://juice-shop-dast:3000/rest/admin/application-configuration
+      - url: http://juice-shop-dast:3000/rest/products/search?q=apple
+      - url: http://juice-shop-dast:3000/rest/user/security-question?email=dast@example.com
+      - url: http://juice-shop-dast:3000/rest/user/login
+        method: POST
+        headers:
+          - "Content-Type:application/json"
+        data: '{"email":"dast@example.com","password":"not-a-real-password"}'
+
+  - type: spider
+    parameters:
+      context: juice-shop
+      maxDuration: 1
+
+  - type: spiderAjax
+    parameters:
+      context: juice-shop
+      maxDuration: 3
+      numberOfBrowsers: 2
+      inScopeOnly: true
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk
+      reportFile: zap-ci.json
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk
+      reportFile: zap-ci.html
+
+  # Every URL ZAP requested. The gate uses it to prove the fixed URLs were really visited.
+  - type: export
+    parameters:
+      type: url
+      source: history
+      fileName: /zap/wrk/zap-ci-urls.txt
+
+  # No exitStatus job on purpose: pass/fail is decided by zap_baseline.py, so a non-zero
+  # ZAP exit code here means the scan itself had a problem.
